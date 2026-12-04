@@ -36,7 +36,7 @@ main{max-width:960px;margin:0 auto;padding:16px 16px 112px}
 .chip.add{border-style:dashed;color:var(--mut)}
 .lab{font-weight:700;color:var(--navy);margin:12px 0 8px;font-size:16px}
 .lab:first-child{margin-top:0}
-input[type=text],input[type=tel],input[type=number],textarea,select{width:100%;min-height:56px;border:2px solid var(--line);border-radius:12px;padding:8px 14px;background:#fff}
+input[type=text],input[type=tel],input[type=number],input[type=date],textarea,select{width:100%;min-height:56px;border:2px solid var(--line);border-radius:12px;padding:8px 14px;background:#fff}
 textarea{min-height:88px;resize:vertical}
 input:focus,textarea:focus,select:focus{outline:3px solid #9bb5ff;border-color:var(--navy)}
 .hint{color:var(--mut);font-size:15px}
@@ -119,7 +119,22 @@ nav .bdg{position:absolute;top:8px;left:calc(50% + 12px);background:var(--red);c
 .x{min-width:48px;min-height:48px;border-radius:10px;background:var(--rbg);color:var(--red);font-weight:800;font-size:22px}
 .tag{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:4px 4px 4px 16px;font-weight:700;margin:0 8px 8px 0}
 .tag button{width:40px;height:40px;border-radius:50%;background:var(--rbg);color:var(--red);font-weight:800}
-@media (max-width:720px){.g4{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.brand small{display:none}.savebar{flex-direction:column;align-items:stretch}.savebar .btn{width:100%}}
+.mx{display:grid;grid-template-columns:minmax(96px,1.3fr) repeat(4,1fr);gap:8px;align-items:stretch}
+.mx .hd{font-weight:800;color:var(--navy);font-size:15px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;line-height:1.15;padding-bottom:4px}
+.mx .pn{display:flex;align-items:center;font-weight:800;font-size:18px;word-break:break-word}
+.cell{min-height:64px;border:2px solid var(--line);border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1.15;font-size:22px}
+.cell small{font-size:12px;font-weight:600}
+.cell.active{background:var(--gbg);border-color:var(--green);color:var(--green)}
+.cell.due{background:var(--abg);border-color:var(--amb);color:#b36b00}
+.cell.expired,.cell.revoked{background:var(--rbg);border-color:var(--red);color:var(--red)}
+.cell.none{color:#9aa1ad;border-style:dashed}
+.chip.dis{opacity:.4;pointer-events:none}
+.chip .wn{display:block;font-size:12px;color:var(--red);font-weight:700}
+.chip.on .wn{color:#ffd0d0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:12px}
+.rec{border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;line-height:1.45;font-size:16px}
+.rec.rv{border-color:var(--red);background:var(--rbg)}
+@media (max-width:720px){.mx{grid-template-columns:minmax(64px,1fr) repeat(4,minmax(0,1fr));gap:6px}.mx .hd{font-size:11px}.mx .pn{font-size:15px}.cell{font-size:18px;min-width:0}.cell small{font-size:10px}.g4{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.brand small{display:none}.savebar{flex-direction:column;align-items:stretch}.savebar .btn{width:100%}}
 @media print{header,nav,.filters,.acts,.savebar,.noprint{display:none!important}body{background:#fff}main{padding:0;max-width:none}.ent{break-inside:avoid}}
 </style>
 </head>
@@ -167,12 +182,12 @@ var S={
  voidT:['Anular este registro','Void this entry'],voidWhy:['Motivo','Reason'],voidBy:['¿Quién anula?','Who is voiding?'],voidHint:['El registro no se borra: queda marcado como anulado.','The entry is not deleted: it stays marked as void.'],
  revT:['Revisión de QA','QA review'],revBy:['¿Quién revisa?','Who is reviewing?'],
  called:['Llamó a','Called'],noCallWarn:['Nadie contestó','No answer'],by:['por','by'],with2:['con','with'],
- setNames:['Personas autorizadas','Authorized people'],setNamesH:['Agrega a quienes hacen las revisiones.','Add the people who do the checks.'],
+ setNames:['Personas','People'],setNamesH:['Agrega a todo el equipo. La autorización se da en la pestaña Autorización.','Add everyone on the team. Authorization is given in the Authorization tab.'],
  setContacts:['Contactos para llamar','Who to call'],cName:['Nombre','Name'],cPhone:['Teléfono','Phone'],
  setDevice:['Nombre de esta tablet (ej. Línea 1)','This tablet\'s name (e.g. Line 1)'],
  setData:['Datos','Data'],csv:['Descargar Excel (CSV)','Download Excel (CSV)'],csvToday:['Solo hoy','Today only'],copy:['Copiar para pegar en Hojas de cálculo','Copy to paste into a spreadsheet'],copied:['Copiado ✓','Copied ✓'],
  print:['Imprimir / PDF','Print / PDF'],backup:['Guardar copia de seguridad','Save backup copy'],restore:['Restaurar copia','Restore backup'],restored:['Copia restaurada','Backup restored'],badfile:['Archivo no válido','Invalid file'],
- wipe:['Borrar todo','Erase everything'],wipeAsk:['Escribe BORRAR para confirmar. Esto no se puede deshacer.','Type BORRAR to confirm. This cannot be undone.'],
+ wipe:['Borrar el registro de revisiones','Erase the check log'],wipeAsk:['Escribe BORRAR para confirmar. Esto no se puede deshacer.','Type BORRAR to confirm. This cannot be undone.'],
  saveHint:['Los datos se guardan SOLO en esta tablet. Descarga una copia al final de cada turno.','Data is saved ONLY on this tablet. Download a copy at the end of each shift.'],
  stored:['entradas guardadas','entries stored'],
  stPrint:['Impresión','Printing'],stDie:['Troquelado','Die cutting'],stFoil:['Foil / Relieve','Foil / Emboss'],stGlue:['Doblado y pegado','Fold & glue'],
@@ -183,6 +198,26 @@ var S={
  lColor:['ΔE 3 o menos','ΔE 3 or less'],lHickey:['1 mm o menos','1 mm or less'],lCrack:['5 mm o menos y 1 área','5 mm or less, 1 area'],lBurst:['Ninguno','None'],
  lFoil:['1/32" o menos','1/32" or less'],lGPos:['3/16" o menos del borde','3/16" or less from edge'],lGAl:['1/32" o menos','1/32" or less'],lGAd:['Sin fallas','No failures'],
  timerReset:['Cronómetro reiniciado','Timer was reset'],
+ tabAuth:['Autorización','Authorization'],auT:['Autorización de entrenamiento','Training authorization'],
+ auH:['Quién puede hacer revisiones en cada estación.','Who may do checks at each station.'],auRecheck:['Revalidar cada 6 meses o después de una falla.','Recheck every 6 months or after a miss.'],
+ auAdd:['+ Autorizar persona','+ Authorize person'],auCsv:['Descargar registro de entrenamiento (CSV)','Download training record (CSV)'],auPrint:['Imprimir matriz','Print matrix'],
+ auNoPeople:['Primero agrega personas en Ajustes o con el botón de arriba.','Add people in Setup or with the button above first.'],
+ auAuthorizeT:['Autorizar persona','Authorize person'],auPerson:['Persona','Person'],auStations:['Estaciones (puedes elegir varias)','Stations (you can pick several)'],
+ auTrainer:['Entrenador (quien entrenó)','Trainer (who trained)'],auTrainerOr:['O escribe el nombre','Or type the name'],auDate:['Fecha del entrenamiento','Training date'],
+ auCheckT:['El entrenador confirma que la persona pudo:','The trainer confirms the person could:'],
+ auC1:['Usar bien la herramienta','Use the tool correctly'],auC2:['Calificar bien 3 muestras, incluyendo 1 mala y 1 dudosa','Call 3 samples correctly, including 1 bad and 1 borderline'],
+ auC3:['Terminar cada revisión en 5 minutos o menos','Finish each check in 5 minutes or less'],auC4:['Retener y Llamar en las malas y dudosas, sin que se lo digan','Hold & Call on the bad and borderline ones, without being told'],
+ auC5:['Llenar bien el registro','Fill in the log correctly'],auAuthorize:['AUTORIZAR','AUTHORIZE'],auNote:['Notas (opcional)','Notes (optional)'],
+ mPerson:['persona','person'],mStations:['al menos una estación','at least one station'],mTrainer:['entrenador','trainer'],mAllChecks:['marcar las 5 confirmaciones','tick all 5 confirmations'],mDate:['fecha','date'],
+ mAuth:['una persona autorizada para esta estación','a person authorized for this station'],
+ auActive:['Autorizado','Authorized'],auDue:['Revalidar pronto','Due soon'],auExpired:['Vencido','Expired'],auRevoked:['Revocado','Revoked'],auNone:['Sin autorizar','Not authorized'],
+ auValid:['vence','valid until'],auTrainedBy:['Entrenó','Trained by'],auRevoke:['Revocar','Revoke'],auRevokeT:['Revocar autorización','Revoke authorization'],
+ auRevokeWhy:['Motivo (ej. falló una revisión, reentrenar)','Reason (e.g. missed a check, retrain)'],auReauth:['Volver a autorizar','Re-authorize'],auClose:['Cerrar','Close'],
+ auEnforce:['Solo personas autorizadas pueden registrar revisiones en su estación','Only authorized people can log checks at their station'],
+ auEnforceH:['Apagado: solo avisa (⚠) y marca la revisión. Encendido: bloquea.','Off: only warns (⚠) and flags the check. On: blocks.'],
+ auWarnLog:['No autorizado','Not authorized'],auSaved:['Autorizado ✓','Authorized ✓'],auHistory:['Historial','History'],auNoRec:['Sin autorización registrada.','No authorization on record.'],
+ auRevBy:['Revocado por','Revoked by'],auUntil:['Vence','Valid until'],
+
  v:['Versión','Version']
 };
 var LANG='es';
@@ -199,7 +234,7 @@ var CHECKS={
  glue:[{k:'gpos',n:'cGPos',l:'lGPos',num:1},{k:'gal',n:'cGAl',l:'lGAl',num:1},{k:'gad',n:'cGAd',l:'lGAd'}]
 };
 var KEY='qabl.v1',DKEY='qabl.draft.v1',LIM=300;
-var store={entries:[],names:[],contacts:{qa:{n:'',p:''},lead:{n:'',p:''},mgr:{n:'',p:''}},device:'',lang:'bi'};
+var store={entries:[],names:[],contacts:{qa:{n:'',p:''},lead:{n:'',p:''},mgr:{n:'',p:''}},device:'',lang:'bi',auth:[],enforce:false};
 var draft=blank();
 var ui={tab:'new',filter:'today',addName:null,tick:null,warned:false};
 function blank(){return {station:'',job:'',checks:{},vals:{},operator:'',second:'',notes:'',startedAt:null,stopped:false,held:false,called:'',calledName:'',calledAt:null};}
@@ -210,6 +245,7 @@ function load(){
   if(draft.startedAt&&Date.now()-draft.startedAt>30*60*1000){var k={station:draft.station,operator:draft.operator,second:draft.second};draft=Object.assign(blank(),k);} /* stale draft: start fresh */
  }}catch(e){}
  LANG=store.lang||'bi';
+ store.auth=Array.isArray(store.auth)?store.auth:[];
 }
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){alert('No se pudo guardar / Could not save: '+e.message);}}
 function persistDraft(){try{localStorage.setItem(DKEY,JSON.stringify(draft));}catch(e){}}
@@ -231,6 +267,7 @@ function missing(){
  if(!draft.station)m.push('mStation');
  if(!draft.job.trim())m.push('mJob');
  if(!draft.operator)m.push('mOperator');
+ else if(store.enforce&&draft.station&&!isAuth(draft.operator,draft.station))m.push('mAuth');
  if(draft.station&&r==='pending')m.push('mChecks');
  if(r==='bad'||r==='unsure'){if(!draft.stopped)m.push('mStop');if(!draft.held)m.push('mHold');if(!draft.called)m.push('mCall');}
  return m;
@@ -242,12 +279,17 @@ function dkey(ts){var d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()
 function stName(k){var s=STATIONS.filter(function(x){return x.k===k;})[0];return s?P(s.n):k;}
 function roleName(k){return k==='noans'?P('noans'):(k?P(k):'');}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function authRec(p,s){var l=store.auth.filter(function(r){return r.person===p&&r.station===s;}).sort(function(a,b){return b.ts-a.ts;});return l[0]||null;}
+function authStatus(p,s){var r=authRec(p,s);if(!r)return 'none';if(r.revoked)return 'revoked';var n=Date.now();if(r.validUntil<n)return 'expired';if(r.validUntil-n<30*864e5)return 'due';return 'active';}
+function isAuth(p,s){if(!p||!s)return false;var x=authStatus(p,s);return x==='active'||x==='due';}
+function fmtD(ts){var d=new Date(ts);return pad(d.getMonth()+1)+'/'+pad(d.getDate())+'/'+String(d.getFullYear()).slice(2);}
+function people(){var s=store.names.slice();store.auth.forEach(function(r){if(s.indexOf(r.person)<0)s.push(r.person);});return s;}
 function checkLabel(st,k){var c=(CHECKS[st]||[]).filter(function(x){return x.k===k;})[0];return c?P(c.n):k;}
 
 function save(){
  if(missing().length)return;
  var r=result(),e={id:uid(),ts:Date.now(),device:store.device||'',station:draft.station,job:draft.job.trim(),
-  checks:Object.assign({},draft.checks),vals:Object.assign({},draft.vals),result:r,operator:draft.operator,second:draft.second||'',
+  checks:Object.assign({},draft.checks),vals:Object.assign({},draft.vals),result:r,authorized:isAuth(draft.operator,draft.station),operator:draft.operator,second:draft.second||'',
   dur:draft.startedAt?elapsed():null,resets:draft.resets||0,over5:over(),notes:draft.notes.trim(),hold:null,voided:null,reviewed:null};
  if(r!=='good')e.hold={stopped:true,held:true,called:draft.called,calledName:draft.calledName.trim(),calledAt:draft.calledAt||Date.now()};
  store.entries.push(e);persist();
@@ -264,9 +306,10 @@ function chips(list,sel,act,withNone){
  list.forEach(function(n){h+='<button class="chip'+(sel===n?' on':'')+'" data-act="'+act+'" data-v="'+esc(n)+'">'+esc(n)+'</button>';});
  return h;
 }
+function opChips(list,cur){var h='';list.forEach(function(n){var ok=!draft.station||isAuth(n,draft.station);var cls='chip'+(cur===n?' on':'')+((!ok&&store.enforce)?' dis':'');h+='<button class="'+cls+'" data-act="pick-operator" data-v="'+esc(n)+'">'+esc(n)+(!ok?'<span class="wn">'+(store.enforce?'🔒 ':'⚠ ')+esc(P('auWarnLog'))+'</span>':'')+'</button>';});return h;}
 function namePicker(which){
  var cur=draft[which],list=store.names.filter(function(n){return which==='second'?n!==draft.operator:true;});
- var h='<div class="grid g4">'+chips(list,cur,'pick-'+which,which==='second')+'<button class="chip add" data-act="addname" data-w="'+which+'">'+T('newname')+'</button></div>';
+ var h='<div class="grid g4">'+(which==='operator'?opChips(list,cur):chips(list,cur,'pick-'+which,true))+'<button class="chip add" data-act="addname" data-w="'+which+'">'+T('newname')+'</button></div>';
  if(ui.addName===which)h+='<div class="row" style="margin-top:12px"><input type="text" id="newn" placeholder="'+esc(P('typename'))+'" autocomplete="off"><button class="btn" data-act="addok">'+T('add')+'</button><button class="btn sec" data-act="addno">'+T('cancel')+'</button></div>';
  return h;
 }
@@ -329,7 +372,7 @@ function viewLog(){
  list.forEach(function(e){
   var rl=e.result==='good'?'good':e.result==='bad'?'bad':'unsure',cl=e.voided?' void':'';
   h+='<div class="ent '+rl+cl+'"><div class="l1"><span class="tm">'+(ui.filter==='today'?'':dkey(e.ts)+' ')+hhmm(e.ts)+'</span><span>'+esc(stName(e.station))+'</span><span>#'+esc(e.job)+'</span><span class="badge '+rl+'">'+esc(P(e.result))+'</span>'+
-   (e.dur!=null?'<span class="badge dur'+(e.over5?' over':'')+'">'+fmt(e.dur)+'</span>':'')+(e.reviewed?'<span class="badge rev">✓ '+esc(P('reviewed'))+'</span>':'')+(e.voided?'<span class="badge warn">'+esc(P('voided'))+'</span>':'')+'</div>';
+   (e.dur!=null?'<span class="badge dur'+(e.over5?' over':'')+'">'+fmt(e.dur)+'</span>':'')+(e.reviewed?'<span class="badge rev">✓ '+esc(P('reviewed'))+'</span>':'')+(e.authorized===false?'<span class="badge warn">⚠ '+esc(P('auWarnLog'))+'</span>':'')+(e.voided?'<span class="badge warn">'+esc(P('voided'))+'</span>':'')+'</div>';
   var l2=[];l2.push('<b>'+esc(e.operator)+'</b>'+(e.second?' + '+esc(e.second):''));
   var bad=Object.keys(e.checks).filter(function(k){return e.checks[k]!=='ok';}).map(function(k){return esc(checkLabel(e.station,k))+(e.vals[k]?' ('+esc(e.vals[k])+')':'');});
   if(bad.length)l2.push('⚠ '+bad.join(', '));
@@ -345,17 +388,26 @@ function viewLog(){
  });
  return h;
 }
+function viewAuth(){
+ var ppl=people(),h='<div class="card"><h2>'+T('auT')+'</h2><p class="hint" style="margin-bottom:12px">'+T('auH')+' '+T('auRecheck')+'</p><div class="acts noprint" style="margin:0"><button class="btn" data-act="au-new">'+T('auAdd')+'</button><button class="btn sec" data-act="au-csv">'+T('auCsv')+'</button><button class="btn sec" data-act="au-print">'+T('auPrint')+'</button></div></div>';
+ if(!ppl.length){h+='<div class="empty">'+T('auNoPeople')+'</div>';return h;}
+ h+='<div class="card"><div class="mx"><div></div>'+STATIONS.map(function(s){return '<div class="hd">'+T(s.n)+'</div>';}).join('');
+ ppl.forEach(function(p){h+='<div class="pn">'+esc(p)+'</div>';STATIONS.forEach(function(s){var st=authStatus(p,s.k),r=authRec(p,s.k);var sym=st==='active'?'✓':st==='due'?'⏳':(st==='expired'||st==='revoked')?'✗':'—';var sm=(r&&!r.revoked)?fmtD(r.validUntil):(st==='revoked'?P('auRevoked'):'');h+='<button class="cell '+st+'" data-act="au-cell" data-p="'+esc(p)+'" data-s="'+s.k+'">'+sym+(sm?'<small>'+esc(sm)+'</small>':'')+'</button>';});});
+ h+='</div><div class="legend"><span>✓ '+esc(P('auActive'))+' ('+esc(P('auValid'))+')</span><span>⏳ '+esc(P('auDue'))+'</span><span>✗ '+esc(P('auExpired'))+' / '+esc(P('auRevoked'))+'</span><span>— '+esc(P('auNone'))+'</span></div></div>';
+ return h;
+}
 function viewSet(){
  var c=store.contacts,h='<div class="card"><h2>'+T('setNames')+'</h2><p class="hint" style="margin-bottom:12px">'+T('setNamesH')+'</p><div>';
  store.names.forEach(function(n,i){h+='<span class="tag">'+esc(n)+'<button data-act="delname" data-i="'+i+'" aria-label="Quitar">×</button></span>';});
  h+='</div><div class="row"><input type="text" id="setn" placeholder="'+esc(P('typename'))+'" autocomplete="off"><button class="btn" data-act="setadd">'+T('add')+'</button></div></div>';
+ h+='<div class="card"><button class="step'+(store.enforce?' on':'')+'" data-act="enforce" style="margin-bottom:0"><span class="bx">'+(store.enforce?'✓':'')+'</span><span>'+T('auEnforce')+'<span class="hint" style="display:block;font-weight:500">'+esc(P('auEnforceH'))+'</span></span></button></div>';
  h+='<div class="card"><h2>'+T('setContacts')+'</h2>';
  [['qa','qa'],['lead','lead'],['mgr','mgr']].forEach(function(x){h+='<div class="lab">'+T(x[1])+'</div><div class="grid g2"><input type="text" data-ct="'+x[0]+'.n" placeholder="'+esc(P('cName'))+'" value="'+esc(c[x[0]].n)+'"><input type="tel" data-ct="'+x[0]+'.p" placeholder="'+esc(P('cPhone'))+'" value="'+esc(c[x[0]].p)+'"></div>';});
  h+='<div class="lab">'+T('setDevice')+'</div><input type="text" id="dev" value="'+esc(store.device)+'"></div>';
  h+='<div class="card"><h2>'+T('setData')+'</h2><p class="hint" style="margin-bottom:12px">'+T('saveHint')+' ('+store.entries.length+' '+esc(P('stored'))+')</p><div class="grid g2">'+
   '<button class="btn" data-act="csv">'+T('csv')+'</button><button class="btn sec" data-act="csvtoday">'+T('csvToday')+'</button>'+
   '<button class="btn sec" data-act="copy">'+T('copy')+'</button><button class="btn sec" data-act="printlog">'+T('print')+'</button>'+
-  '<button class="btn sec" data-act="backup">'+T('backup')+'</button><button class="btn sec" data-act="restore">'+T('restore')+'</button></div>'+
+  '<button class="btn sec" data-act="au-csv">'+T('auCsv')+'</button><button class="btn sec" data-act="backup">'+T('backup')+'</button><button class="btn sec" data-act="restore">'+T('restore')+'</button></div>'+
   '<input type="file" id="rfile" accept="application/json,.json" style="display:none">'+
   '<div style="margin-top:16px"><button class="btn red" data-act="wipe">'+T('wipe')+'</button></div></div>';
  return h;
@@ -366,8 +418,8 @@ function render(){
  document.getElementById('hsub').innerHTML=T('title');
  [].forEach.call(document.querySelectorAll('#langseg button'),function(b){b.classList.toggle('on',b.dataset.lang===LANG);});
  var n=store.entries.filter(function(e){return !e.reviewed&&!e.voided;}).length;
- nav.innerHTML='<button data-tab="new" class="'+(ui.tab==='new'?'on':'')+'"><span class="ic">✚</span>'+T('tabNew')+'</button><button data-tab="log" class="'+(ui.tab==='log'?'on':'')+'"><span class="ic">☰</span>'+T('tabLog')+(n?'<span class="bdg">'+n+'</span>':'')+'</button><button data-tab="set" class="'+(ui.tab==='set'?'on':'')+'"><span class="ic">⚙</span>'+T('tabSet')+'</button>';
- app.innerHTML=ui.tab==='new'?viewNew():ui.tab==='log'?viewLog():viewSet();
+ nav.innerHTML='<button data-tab="new" class="'+(ui.tab==='new'?'on':'')+'"><span class="ic">✚</span>'+T('tabNew')+'</button><button data-tab="log" class="'+(ui.tab==='log'?'on':'')+'"><span class="ic">☰</span>'+T('tabLog')+(n?'<span class="bdg">'+n+'</span>':'')+'</button><button data-tab="auth" class="'+(ui.tab==='auth'?'on':'')+'"><span class="ic">🎓</span>'+T('tabAuth')+'</button><button data-tab="set" class="'+(ui.tab==='set'?'on':'')+'"><span class="ic">⚙</span>'+T('tabSet')+'</button>';
+ app.innerHTML=ui.tab==='new'?viewNew():ui.tab==='log'?viewLog():ui.tab==='auth'?viewAuth():viewSet();
  if(ui.addName){var i=document.getElementById('newn');if(i)i.focus();}
 }
 function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove();},1800);}
@@ -379,16 +431,60 @@ var pickedBy='';
 function whoChips(){return '<div class="grid g3" style="margin-bottom:12px">'+store.names.map(function(n){return '<button class="chip'+(pickedBy===n?' on':'')+'" data-act="mby" data-v="'+esc(n)+'">'+esc(n)+'</button>';}).join('')+'</div>'+(store.names.length?'':'<input type="text" id="mbyt" placeholder="'+esc(P('typename'))+'" autocomplete="off" style="margin-bottom:12px">');}
 function openVoid(id){pickedBy='';modal('<h3>'+T('voidT')+'</h3><p class="hint" style="margin-bottom:12px">'+T('voidHint')+'</p><div class="lab">'+T('voidBy')+'</div>'+whoChips()+'<div class="lab">'+T('voidWhy')+'</div><textarea id="vwhy"></textarea><div class="row" style="margin-top:16px"><button class="btn red" data-act="voidok" data-id="'+id+'">'+T('doVoid')+'</button><button class="btn sec" data-act="mclose">'+T('cancel')+'</button></div>');}
 function openReview(ids){pickedBy='';modal('<h3>'+T('revT')+'</h3><div class="lab">'+T('revBy')+'</div>'+whoChips()+'<div class="row" style="margin-top:16px"><button class="btn grn" data-act="revok" data-ids="'+ids.join(',')+'">'+T('ok')+'</button><button class="btn sec" data-act="mclose">'+T('cancel')+'</button></div>');}
+var au=null;
+function openAuth(p,s){au={person:p||'',stations:{},trainer:'',date:dkey(Date.now()),checks:[0,0,0,0,0],note:'',addp:false};if(s)au.stations[s]=1;drawAuth();}
+function auMissing(){var m=[];if(!au.person)m.push('mPerson');if(!Object.keys(au.stations).length)m.push('mStations');if(!au.trainer.trim())m.push('mTrainer');if(au.checks.some(function(c){return !c;}))m.push('mAllChecks');if(!au.date)m.push('mDate');return m;}
+function refreshAu(){var m=auMissing(),n=document.getElementById('au-need'),b=document.getElementById('au-ok');if(n)n.textContent=m.length?P('missing')+' '+m.map(P).join(', '):'';if(b)b.disabled=!!m.length;}
+function drawAuth(){
+ var sc=layer.querySelector('.modal'),top=sc?sc.scrollTop:0;
+ var h='<h3>'+T('auAuthorizeT')+'</h3><div class="lab">'+T('auPerson')+'</div><div class="grid g3">';
+ store.names.forEach(function(n){h+='<button class="chip'+(au.person===n?' on':'')+'" data-act="au-pp" data-v="'+esc(n)+'">'+esc(n)+'</button>';});
+ h+='<button class="chip add" data-act="au-addp">'+T('newname')+'</button></div>';
+ if(au.addp)h+='<div class="row" style="margin-top:12px"><input type="text" id="au-newp" placeholder="'+esc(P('typename'))+'" autocomplete="off"><button class="btn" data-act="au-addpok">'+T('add')+'</button><button class="btn sec" data-act="au-addpno">'+T('cancel')+'</button></div>';
+ h+='<div class="lab">'+T('auStations')+'</div><div class="grid g2">';
+ STATIONS.forEach(function(s){h+='<button class="chip'+(au.stations[s.k]?' on':'')+'" data-act="au-pst" data-v="'+s.k+'">'+T(s.n)+'</button>';});
+ h+='</div><div class="lab">'+T('auTrainer')+'</div><div class="grid g3">';
+ store.names.forEach(function(n){h+='<button class="chip'+(au.trainer===n?' on':'')+'" data-act="au-ptr" data-v="'+esc(n)+'">'+esc(n)+'</button>';});
+ h+='</div><div class="lab" style="font-weight:500">'+T('auTrainerOr')+'</div><input type="text" id="au-trainer" autocomplete="off" value="'+(store.names.indexOf(au.trainer)<0?esc(au.trainer):'')+'">';
+ h+='<div class="lab">'+T('auDate')+'</div><input type="date" id="au-date" value="'+esc(au.date)+'">';
+ h+='<div class="lab">'+T('auCheckT')+'</div>';
+ ['auC1','auC2','auC3','auC4','auC5'].forEach(function(k,i){h+='<button class="step'+(au.checks[i]?' on':'')+'" data-act="au-chk" data-i="'+i+'"><span class="bx">'+(au.checks[i]?'✓':'')+'</span><span>'+T(k)+'</span></button>';});
+ h+='<div class="lab">'+T('auNote')+'</div><textarea id="au-note">'+esc(au.note)+'</textarea>';
+ var m=auMissing();
+ h+='<div class="hint" id="au-need" style="margin-top:12px">'+(m.length?esc(P('missing'))+' '+m.map(function(k){return esc(P(k));}).join(', '):'')+'</div>';
+ h+='<div class="row" style="margin-top:12px"><button class="btn grn" id="au-ok" data-act="au-ok"'+(m.length?' disabled':'')+'>'+T('auAuthorize')+'</button><button class="btn sec" data-act="mclose">'+T('cancel')+'</button></div>';
+ modal(h);var nm=layer.querySelector('.modal');if(nm)nm.scrollTop=top;
+ if(au.addp){var i=document.getElementById('au-newp');if(i)i.focus();}
+}
+function openAuDetail(p,s){
+ var recs=store.auth.filter(function(r){return r.person===p&&r.station===s;}).sort(function(a,b){return b.ts-a.ts;}),st=authStatus(p,s);
+ var h='<h3>'+esc(p)+' · '+esc(stName(s))+'</h3><div class="cell '+st+'" style="margin-bottom:12px;min-height:56px;font-size:19px">'+esc(P(st==='active'?'auActive':st==='due'?'auDue':st==='expired'?'auExpired':st==='revoked'?'auRevoked':'auNone'))+'</div>';
+ h+='<div class="lab">'+T('auHistory')+'</div>';
+ if(!recs.length)h+='<p class="hint">'+T('auNoRec')+'</p>';
+ recs.forEach(function(r){h+='<div class="rec'+(r.revoked?' rv':'')+'"><b>'+esc(r.date)+'</b> · '+esc(P('auTrainedBy'))+': '+esc(r.trainer)+'<br>'+esc(P('auUntil'))+': '+esc(fmtD(r.validUntil))+(r.note?'<br>“'+esc(r.note)+'”':'')+(r.revoked?'<br><b>'+esc(P('auRevoked'))+'</b> · '+esc(P('auRevBy'))+' '+esc(r.revoked.by)+': '+esc(r.revoked.reason)+' ('+esc(fmtD(r.revoked.ts))+')':'')+'</div>';});
+ h+='<div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn grn" data-act="au-reauth" data-p="'+esc(p)+'" data-s="'+s+'">'+T('auReauth')+'</button>'+((st==='active'||st==='due')?'<button class="btn red" data-act="au-rev" data-p="'+esc(p)+'" data-s="'+s+'">'+T('auRevoke')+'</button>':'')+'<button class="btn sec" data-act="mclose">'+T('auClose')+'</button></div>';
+ modal(h);
+}
+function openAuRevoke(p,s){pickedBy='';modal('<h3>'+T('auRevokeT')+'</h3><p class="hint" style="margin-bottom:12px">'+esc(p)+' · '+esc(stName(s))+'</p><div class="lab">'+T('voidBy')+'</div>'+whoChips()+'<div class="lab">'+T('auRevokeWhy')+'</div><textarea id="au-rwhy"></textarea><div class="row" style="margin-top:16px"><button class="btn red" data-act="au-revok" data-p="'+esc(p)+'" data-s="'+s+'">'+T('auRevoke')+'</button><button class="btn sec" data-act="mclose">'+T('cancel')+'</button></div>');}
+function authCsv(){
+ var head=['Persona/Person','Estación/Station','Fecha/Date','Entrenó/Trainer','Vence/Valid until','Estado/Status','Herramienta/Tool','3 muestras/3 samples','<5 min','Retener y Llamar/Hold & Call','Registro/Log','Notas/Notes','Revocado por/Revoked by','Motivo/Reason','Fecha revocado/Revoked date'];
+ var out=[head],n=Date.now();
+ store.auth.slice().sort(function(a,b){return a.person<b.person?-1:a.person>b.person?1:(a.station<b.station?-1:a.station>b.station?1:a.ts-b.ts);}).forEach(function(r){
+  var stt=r.revoked?'REVOCADO/REVOKED':(r.validUntil<n?'VENCIDO/EXPIRED':'ACTIVO/ACTIVE'),y=function(i){return (r.checks&&r.checks[i])?'SI/YES':'NO';};
+  out.push([r.person,stName(r.station),r.date,r.trainer,dkey(r.validUntil),stt,y(0),y(1),y(2),y(3),y(4),r.note||'',r.revoked?r.revoked.by:'',r.revoked?r.revoked.reason:'',r.revoked?dkey(r.revoked.ts):'']);
+ });
+ return '﻿'+out.map(function(r){return r.map(function(c){c=String(c==null?'':c);return /[",\n;]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(',');}).join('\r\n');
+}
 function byName(){var t=document.getElementById('mbyt');return pickedBy||(t?t.value.trim():'');}
 
 /* ---------- export ---------- */
 function rows(list){
- var head=['Fecha/Date','Hora/Time','Tablet','Estación/Station','Trabajo/Job','Resultado/Result','Revisiones fallidas/Failed checks','Valores/Values','Opera/Operator','2a persona/2nd person','Duración/Duration','>5min','Llamó a/Called','Nombre llamado/Name','Hora llamada/Call time','Notas/Notes','Anulado/Void','Revisado QA/QA reviewed','Revisado por/Reviewed by'];
+ var head=['Fecha/Date','Hora/Time','Tablet','Estación/Station','Trabajo/Job','Resultado/Result','Revisiones fallidas/Failed checks','Valores/Values','Opera/Operator','2a persona/2nd person','Duración/Duration','>5min','Llamó a/Called','Nombre llamado/Name','Hora llamada/Call time','Notas/Notes','Anulado/Void','Revisado QA/QA reviewed','Revisado por/Reviewed by','Autorizado/Authorized'];
  var out=[head];
  list.slice().sort(function(a,b){return a.ts-b.ts;}).forEach(function(e){
   var fails=Object.keys(e.checks).filter(function(k){return e.checks[k]!=='ok';}).map(function(k){return checkLabel(e.station,k)+(e.checks[k]==='unsure'?' (?)':'');}).join('; ');
   var vals=Object.keys(e.vals).filter(function(k){return e.vals[k];}).map(function(k){return checkLabel(e.station,k)+'='+e.vals[k];}).join('; ');
-  out.push([dkey(e.ts),hhmm(e.ts),e.device,stName(e.station),e.job,e.result==='good'?'BUENO/GOOD':e.result==='bad'?'NO BUENO/NOT GOOD':'NO SEGURO/NOT SURE',fails,vals,e.operator,e.second,e.dur!=null?fmt(e.dur):'',e.over5?'SI/YES':'',e.hold?roleName(e.hold.called):'',e.hold?e.hold.calledName:'',e.hold?hhmm(e.hold.calledAt):'',e.notes,e.voided?('VOID: '+e.voided.reason+' ('+e.voided.by+')'):'',e.reviewed?'SI/YES':'',e.reviewed?e.reviewed.by:'']);
+  out.push([dkey(e.ts),hhmm(e.ts),e.device,stName(e.station),e.job,e.result==='good'?'BUENO/GOOD':e.result==='bad'?'NO BUENO/NOT GOOD':'NO SEGURO/NOT SURE',fails,vals,e.operator,e.second,e.dur!=null?fmt(e.dur):'',e.over5?'SI/YES':'',e.hold?roleName(e.hold.called):'',e.hold?e.hold.calledName:'',e.hold?hhmm(e.hold.calledAt):'',e.notes,e.voided?('VOID: '+e.voided.reason+' ('+e.voided.by+')'):'',e.reviewed?'SI/YES':'',e.reviewed?e.reviewed.by:'',e.authorized===false?'NO':(e.authorized?'SI/YES':'')]);
  });
  return out;
 }
@@ -404,7 +500,7 @@ document.addEventListener('click',function(ev){
  var b=ev.target.closest('[data-act]');if(!b)return;
  var a=b.dataset.act,v=b.dataset.v;
  switch(a){
-  case 'station':if(draft.station!==v){draft.station=v;draft.checks={};draft.vals={};draft.stopped=draft.held=false;draft.called='';draft.calledName='';draft.calledAt=null;}persistDraft();render();break;
+  case 'station':if(draft.station!==v){draft.station=v;draft.checks={};draft.vals={};draft.stopped=draft.held=false;draft.called='';draft.calledName='';draft.calledAt=null;if(store.enforce&&draft.operator&&!isAuth(draft.operator,v))draft.operator='';}persistDraft();render();break;
   case 'chk':if(!draft.startedAt)draft.startedAt=Date.now();draft.checks[b.dataset.k]=v;if(result()==='good'||result()==='pending'){draft.stopped=draft.held=false;draft.called='';draft.calledName='';draft.calledAt=null;}persistDraft();render();startTick();break;
   case 'tstart':draft.startedAt=Date.now();ui.warned=false;persistDraft();render();startTick();break;
   case 'treset':draft.resets=(draft.resets||0)+1;draft.startedAt=null;ui.warned=false;persistDraft();render();break;
@@ -435,6 +531,26 @@ document.addEventListener('click',function(ev){
   case 'backup':download('registro-qa-copia-'+dkey(Date.now())+'.json',JSON.stringify(store),'application/json');break;
   case 'restore':document.getElementById('rfile').click();break;
   case 'wipe':modal('<h3>'+T('wipe')+'</h3><p class="hint" style="margin-bottom:12px">'+T('wipeAsk')+'</p><input type="text" id="wipet" autocomplete="off"><div class="row" style="margin-top:16px"><button class="btn red" data-act="wipeok">'+T('wipe')+'</button><button class="btn sec" data-act="mclose">'+T('cancel')+'</button></div>');break;
+  case 'enforce':store.enforce=!store.enforce;persist();render();break;
+  case 'au-new':openAuth('','');break;
+  case 'au-cell':if(authStatus(b.dataset.p,b.dataset.s)==='none')openAuth(b.dataset.p,b.dataset.s);else openAuDetail(b.dataset.p,b.dataset.s);break;
+  case 'au-reauth':openAuth(b.dataset.p,b.dataset.s);break;
+  case 'au-pp':au.person=v;drawAuth();break;
+  case 'au-addp':au.addp=true;drawAuth();break;
+  case 'au-addpno':au.addp=false;drawAuth();break;
+  case 'au-addpok':var np=(document.getElementById('au-newp').value||'').trim();if(np){if(store.names.indexOf(np)<0)store.names.push(np);persist();au.person=np;}au.addp=false;drawAuth();break;
+  case 'au-pst':if(au.stations[v])delete au.stations[v];else au.stations[v]=1;drawAuth();break;
+  case 'au-ptr':au.trainer=v;drawAuth();break;
+  case 'au-chk':au.checks[+b.dataset.i]=au.checks[+b.dataset.i]?0:1;drawAuth();break;
+  case 'au-ok':if(auMissing().length)break;
+   var vd=new Date(au.date+'T12:00:00');vd.setMonth(vd.getMonth()+6);var cnt=0;
+   Object.keys(au.stations).forEach(function(sk){store.auth.push({id:uid()+sk,person:au.person,station:sk,date:au.date,validUntil:vd.getTime(),trainer:au.trainer.trim(),checks:[true,true,true,true,true],note:au.note.trim(),ts:Date.now()+cnt,device:store.device||'',revoked:null});cnt++;});
+   persist();closeModal();render();toast(P('auSaved'));break;
+  case 'au-rev':openAuRevoke(b.dataset.p,b.dataset.s);break;
+  case 'au-revok':var rwho=byName(),rwhy=(document.getElementById('au-rwhy').value||'').trim();if(!rwho||!rwhy){toast(P('voidBy')+' / '+P('auRevokeWhy'));break;}
+   var rr=authRec(b.dataset.p,b.dataset.s);if(rr)rr.revoked={by:rwho,reason:rwhy,ts:Date.now()};persist();closeModal();render();break;
+  case 'au-csv':download('entrenamiento-autorizaciones-'+dkey(Date.now())+'.csv',authCsv(),'text/csv;charset=utf-8');break;
+  case 'au-print':ui.tab='auth';render();setTimeout(function(){window.print();},100);break;
   case 'wipeok':if((document.getElementById('wipet').value||'').trim().toUpperCase()==='BORRAR'){store.entries=[];persist();draft=blank();persistDraft();closeModal();render();}break;
  }
 });
@@ -445,12 +561,15 @@ document.addEventListener('input',function(ev){
  else if(t.id==='calledName'){draft.calledName=t.value;persistDraft();}
  else if(t.dataset&&t.dataset.val){draft.vals[t.dataset.val]=t.value;persistDraft();}
  else if(t.dataset&&t.dataset.ct){var p=t.dataset.ct.split('.');store.contacts[p[0]][p[1]]=t.value;persist();}
+ else if(t.id==='au-date'){au.date=t.value;refreshAu();}
+ else if(t.id==='au-note'){au.note=t.value;}
+ else if(t.id==='au-trainer'){au.trainer=t.value;[].forEach.call(layer.querySelectorAll('[data-act=au-ptr]'),function(x){x.classList.toggle('on',x.dataset.v===au.trainer);});refreshAu();}
  else if(t.id==='dev'){store.device=t.value;persist();}
 });
 document.addEventListener('change',function(ev){
  if(ev.target.id!=='rfile')return;
  var f=ev.target.files[0];if(!f)return;var rd=new FileReader();
- rd.onload=function(){try{var o=JSON.parse(rd.result);if(!o||!Array.isArray(o.entries))throw 0;var have={};store.entries.forEach(function(e){have[e.id]=1;});o.entries.forEach(function(e){if(!have[e.id])store.entries.push(e);});(o.names||[]).forEach(function(n){if(store.names.indexOf(n)<0)store.names.push(n);});persist();render();toast(P('restored'));}catch(e){alert(P('badfile'));}};
+ rd.onload=function(){try{var o=JSON.parse(rd.result);if(!o||!Array.isArray(o.entries))throw 0;var have={};store.entries.forEach(function(e){have[e.id]=1;});o.entries.forEach(function(e){if(!have[e.id])store.entries.push(e);});(o.names||[]).forEach(function(n){if(store.names.indexOf(n)<0)store.names.push(n);});var ha={};store.auth.forEach(function(r){ha[r.id]=1;});(o.auth||[]).forEach(function(r){if(!ha[r.id])store.auth.push(r);});persist();render();toast(P('restored'));}catch(e){alert(P('badfile'));}};
  rd.readAsText(f);
 });
 function refreshSave(){
@@ -467,7 +586,7 @@ function startTick(){if(ui.tick)return;lastCls=timerClass();ui.tick=setInterval(
 document.getElementById('mask')&&0;
 /* ---------- boot ---------- */
 load();render();if(draft.startedAt)startTick();
-window.__qabl={store:function(){return store;},draft:function(){return draft;},render:render};
+window.__qabl={authStatus:authStatus,store:function(){return store;},draft:function(){return draft;},render:render};
 })();
 </script>
 </body>
